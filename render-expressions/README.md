@@ -4,6 +4,8 @@ Slide software changes the fonts of expressions between machines, and supports o
 
 ## Getting set up
 
+> **Note:** tested only on Linux (Ubuntu), with LibreOffice Impress. The Arch and macOS steps below, and placing an image in Keynote, are not tested yet.
+
 The command needs a LaTeX installation and `pdftocairo`, which comes with poppler. On Arch:
 
 ```bash
