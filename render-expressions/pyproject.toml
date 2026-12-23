@@ -21,7 +21,7 @@ sources = ["src"]
 
 ## a non-editable install carries its own copy of the header
 [tool.hatch.build.targets.wheel.force-include]
-header = "bragi/header"
+"../templates/header" = "bragi/header"
 
 [tool.uv.sources]
 huginn = { git = "https://github.com/AstroKriel/TerminalInterface.git", rev = "86f950a92f88de862e65ca1b01992dd8e8f0d896" }
