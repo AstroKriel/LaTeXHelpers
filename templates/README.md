@@ -2,6 +2,8 @@
 
 An organised LaTeX header covering common capabilities, ready to copy into any document. It is plain LaTeX, and needs nothing else from this repo.
 
+The same packages and macros are also grouped by topic into modules, e.g. `math.tex`, for the [`bragi render`](../render-expressions/README.md) command. The modules load the files of `header/`, so a macro added there works in papers and in renders.
+
 ## Use the header
 
 Copy `templates/header/` into a project, then in the main document:
@@ -20,8 +22,10 @@ From a file one level deeper (e.g. `notes/`), use `\subimport{../header/}{header
 ```text
 templates/
 ├── example.tex  # one-page derivation that exercises the header
+├── colour.tex, math.tex, diagrams.tex, graphs.tex, tables.tex, code.tex  # modules for `bragi render`
 └── header/
     ├── header.tex  # single entry point; \subimport-s everything below
+    ├── helpers.tex  # commands the other files use
     ├── packages/  # \usepackage lines, one topic per file
     └── aliases/  # \newcommand macros, one topic per file
 ```
