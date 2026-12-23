@@ -1,0 +1,49 @@
+[project]
+name = "bragi"
+version = "0.1.0"
+description = "bragi: render a LaTeX expression into an image for slides, with the modules its folder lists"
+readme = "README.md"
+authors = [{ name = "Neco Kriel", email = "necokriel@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "huginn",
+]
+
+[project.scripts]
+bragi = "bragi.user_interface:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+sources = ["src"]
+
+[tool.uv.sources]
+huginn = { git = "https://github.com/AstroKriel/TerminalInterface.git", rev = "86f950a92f88de862e65ca1b01992dd8e8f0d896" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["utests"]
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.39.3",
+    "pytest>=9.0.2",
+]
+
+[tool.basedpyright]
+include = ["src", "utests"]
+extraPaths = ["src"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.11"
+
+## --- rules to enforce
+reportMissingImports = true
+reportMissingTypeStubs = false  # huginn ships no `py.typed`
+
+## --- rules to suppress
+reportUnusedCallResult = "none"  # files are written and tests run for their side effects
+reportImplicitOverride = "none"  # `typing.override` needs Python 3.12; bragi supports 3.11
+reportUninitializedInstanceVariable = "none"  # false positive: test attributes are set in `setUp`

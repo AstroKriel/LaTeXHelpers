@@ -36,3 +36,8 @@
 
 ## track figure PDFs
 !figures/**/*.pdf
+
+## python environment and caches
+.venv/
+__pycache__/
+.pytest_cache/

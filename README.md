@@ -1,28 +1,13 @@
 # LatexTemplates (`bragi`; god of poetry)
 
-`bragi` is the LaTeX writing layer of the [Asgard](https://github.com/AstroKriel/Asgard) ecosystem: an organised header covering common capabilities, ready to copy into any document.
+`bragi` is the LaTeX writing layer of the [Asgard](https://github.com/AstroKriel/Asgard) ecosystem. Each folder is one way it helps, with its own README:
 
-## How to use it
+| Folder | What it does |
+|---|---|
+| [`templates/`](templates/README.md) | an organised header covering common capabilities, ready to copy into any document |
+| [`render-expressions/`](render-expressions/README.md) | the `bragi render` command, which turns an equation, diagram, graph, table, or code listing into an image for slides |
 
-Copy `header/` into a project, then in the main document:
-
-```latex
-\usepackage{import}
-\subimport{header/}{header}
-```
-
-From a file one level deeper (e.g. `notes/`), use `\subimport{../header/}{header}` instead: `\subimport` resolves relative to the file that calls it, so this works at any depth.
-
-`example.tex` is a one-page derivation (splitting the Lorentz force into magnetic pressure and tension) that exercises the vector/tensor macros, section and equation cross-referencing, and labelled/unlabelled `align` blocks; compile it directly (`latexmk -pdf example.tex`) to check the header works.
-
-## Project layout
-
-```
-header/
-├── header.tex  # single entry point; \subimport-s everything below
-├── packages/   # \usepackage lines, one topic per file
-└── aliases/    # \newcommand macros, one topic per file
-```
+`render-expressions/` uses the modules in `templates/`; `templates/` never depends on `render-expressions/`, so it can be used on its own.
 
 ## License
 
