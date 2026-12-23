@@ -1,0 +1,23 @@
+%% display maths fills the line in LaTeX, so it cannot be cropped to its content;
+%% these versions are as wide as what they hold. Equation numbers and labels go.
+\AtBeginDocument{%
+    \def\[{$\displaystyle}%
+    \def\]{$}%
+    \renewenvironment{equation}{$\displaystyle}{$}%
+    \renewcommand{\label}[2][]{}%
+}
+\makeatletter
+\@ifpackageloaded{amsmath}{%
+    \AtBeginDocument{%
+        \renewenvironment{equation*}{$\displaystyle}{$}%
+        \renewenvironment{align}{$\begin{aligned}}{\end{aligned}$}%
+        \renewenvironment{align*}{$\begin{aligned}}{\end{aligned}$}%
+        \renewenvironment{gather}{$\begin{gathered}}{\end{gathered}$}%
+        \renewenvironment{gather*}{$\begin{gathered}}{\end{gathered}$}%
+        \renewenvironment{alignat}[1]{$\begin{alignedat}{#1}}{\end{alignedat}$}%
+        \renewenvironment{alignat*}[1]{$\begin{alignedat}{#1}}{\end{alignedat}$}%
+        \let\notag\relax
+        \let\nonumber\relax
+    }%
+}{}
+\makeatother

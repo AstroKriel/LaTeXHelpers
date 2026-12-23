@@ -15,6 +15,8 @@ import re
 _ERROR_START_PATTERN = re.compile(r"^(\S+\.\w+:\d+: |! )")
 ## the last lines of an error show where TeX stopped: `l.<line> <what it had read>`, then what it had not
 _ERROR_POSITION_PATTERN = re.compile(r"^l\.\d+ ")
+## advice for someone typing at the TeX prompt, and lines that only trace how TeX got there
+_NOISE_PATTERN = re.compile(r"^(See the .* for explanation\.|Type  H <return>.*|\s*\.\.\.\s*)$")
 
 
 def extract_latex_error(
@@ -35,7 +37,10 @@ def extract_latex_error(
         line_is_position = _ERROR_POSITION_PATTERN.match(line) is not None
         if line_is_position:
             break
-    return "\n".join(_line for _line in error_lines if _line != "")
+    return "\n".join(
+        _line for _line in error_lines
+        if (_line.strip() != "") and (_NOISE_PATTERN.match(_line) is None)
+    )
 
 
 ## } MODULE

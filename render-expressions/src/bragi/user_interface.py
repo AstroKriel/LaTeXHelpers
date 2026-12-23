@@ -21,19 +21,19 @@ from bragi.cmds import render
 
 COMMAND_LINE_TOOL = manage_cli.CommandLineTool(
     name="bragi",
-    description="render LaTeX expressions into images for slides",
+    description="render LaTeX into images for slides",
     cmd_groups=[
         manage_cli.CommandGroup(
             title="Render",
             cmds=[
                 manage_cli.Command(
                     name="render",
-                    description="render the expression in a `.tex` file into an image next to it",
+                    description="render a `.tex` file into an image next to it, with the modules listed in the `bragi.toml` beside it",
                     fn=render.render,
                     args=[
                         cmd_args.PositionalArgument(
-                            param_name="expression_path",
-                            description="a `.tex` file that holds only the maths, e.g. `energy.tex`",
+                            param_name="source_path",
+                            description="a `.tex` file written as in a paper, without a preamble, e.g. `energy.tex`",
                             input_value_type=input_value_types.InputValueTypes.PATH,
                         ),
                         cmd_args.NamedArgument(
@@ -41,18 +41,6 @@ COMMAND_LINE_TOOL = manage_cli.CommandLineTool(
                             description="svg, pdf, or png; svg when not given",
                             input_value_type=input_value_types.InputValueTypes.IMAGE_FORMAT,
                             default_value=image_settings.ImageFormat.SVG,
-                        ),
-                        cmd_args.NamedArgument(
-                            long_arg_name="font-size",
-                            description=f"text size in points; {render.DEFAULT_FONT_SIZE} when not given",
-                            input_value_type=input_value_types.InputValueTypes.NUMBER,
-                            default_value=render.DEFAULT_FONT_SIZE,
-                        ),
-                        cmd_args.NamedArgument(
-                            long_arg_name="colour",
-                            description="text colour as six hex digits, e.g. `FFFFFF` for white; black when not given",
-                            input_value_type=input_value_types.InputValueTypes.COLOUR,
-                            default_value=render.DEFAULT_COLOUR,
                         ),
                     ],
                 ),

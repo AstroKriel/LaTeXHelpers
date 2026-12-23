@@ -23,7 +23,7 @@ class ImageFormat(str, Enum):
 @dataclass(frozen=True)
 class TextStyle:
     """
-    How the text of an expression looks.
+    How the text of an image looks.
 
     Fields
     ---

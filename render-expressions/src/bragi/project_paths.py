@@ -11,26 +11,21 @@ from pathlib import Path
 ## === PATHS
 ##
 
-_PACKAGE_DIR = Path(__file__).resolve().parent
-_HEADER_FILE_NAME = "header.tex"
+_REPO_DIR = Path(__file__).resolve().parents[3]
 
 
-def get_header_dir() -> Path:
+def get_templates_dir() -> Path:
     """
-    Return the folder of the bragi header.
+    Return `templates/` of the clone that bragi is installed from.
 
-    An installed package carries its own copy; an editable install, or a run from the repo, uses
-    `templates/header/` of the repo, so an edited macro applies to the next render.
+    Only an editable install runs from the clone; any other install has no `templates/`, and raises.
     """
-    packaged_header_dir = _PACKAGE_DIR / "header"
-    repo_header_dir = _PACKAGE_DIR.parents[2] / "templates" / "header"
-    for header_dir in [packaged_header_dir, repo_header_dir]:
-        header_exists = (header_dir / _HEADER_FILE_NAME).is_file()
-        if header_exists:
-            return header_dir
-    raise FileNotFoundError(
-        f"bragi header not found: `{_HEADER_FILE_NAME}`; searched in {packaged_header_dir} and {repo_header_dir}.",
-    )
+    templates_dir = _REPO_DIR / "templates"
+    if not templates_dir.is_dir():
+        raise FileNotFoundError(
+            f"`templates/` not found: {templates_dir}; install bragi from its clone with `uv tool install --editable .`.",
+        )
+    return templates_dir
 
 
 ## } MODULE

@@ -1,7 +1,7 @@
 [project]
 name = "bragi"
 version = "0.1.0"
-description = "bragi: render a LaTeX expression into an image for slides, with the macros of the bragi header"
+description = "bragi: render a LaTeX expression into an image for slides, with the modules its folder lists"
 readme = "README.md"
 authors = [{ name = "Neco Kriel", email = "necokriel@gmail.com" }]
 requires-python = ">=3.11"
@@ -18,10 +18,6 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build]
 sources = ["src"]
-
-## a non-editable install carries its own copy of the header
-[tool.hatch.build.targets.wheel.force-include]
-"../templates/header" = "bragi/header"
 
 [tool.uv.sources]
 huginn = { git = "https://github.com/AstroKriel/TerminalInterface.git", rev = "86f950a92f88de862e65ca1b01992dd8e8f0d896" }

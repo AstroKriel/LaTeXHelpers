@@ -30,6 +30,23 @@ class TestExtractLatexError(unittest.TestCase):
         latex_error = extract_latex_error.extract_latex_error(log_text)
         self.assertEqual(latex_error, "./expression.tex:3: Undefined control sequence.\nl.3 + \\nosuchmacro")
 
+    def test_advice_for_the_tex_prompt_is_left_out(
+        self,
+    ) -> None:
+        log_text = (
+            "./module-1/graphs.tex:2: Package bragi Error: this module needs a package.\n"
+            "\n"
+            "See the bragi package documentation for explanation.\n"
+            "Type  H <return>  for immediate help.\n"
+            " ...                                              \n"
+            "l.2 \\bragiNeedsPackage\n"
+        )
+        latex_error = extract_latex_error.extract_latex_error(log_text)
+        self.assertEqual(
+            latex_error,
+            "./module-1/graphs.tex:2: Package bragi Error: this module needs a package.\nl.2 \\bragiNeedsPackage",
+        )
+
     def test_log_without_error(
         self,
     ) -> None:
