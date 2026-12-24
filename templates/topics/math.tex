@@ -1,0 +1,72 @@
+%% maths: packages, and macros for brackets, calculus, and layout
+\usepackage{amsmath} % advanced maths commands
+\usepackage{amssymb} % extra maths symbols
+\usepackage{dsfont} % greek integer symbol
+\usepackage{esint} % fancy integral symbols
+\usepackage{abraces} % notation of math expressions \aoverbrace
+\usepackage{bm} % bold maths symbols, including upright Greek
+\usepackage{cancel} % \cancelto{to-thing}{expression}
+\usepackage{xfrac} % sideways fraction: xfrac
+\usepackage[a]{esvect} % longer vector accent: \vv. from: https://www.physicsread.com/latex-vector-arrow/
+
+%% brackets
+\bragiProvideCommand{\rbrac}[1]{\left( #1 \right)} % round brackets
+\bragiProvideCommand{\sbrac}[1]{\left[ #1 \right]} % square brackets
+\bragiProvideCommand{\cbrac}[1]{\left\{ #1 \right\}} % curly brackets
+\bragiProvideCommand{\nbrac}[1]{\left\| #1 \right\|} % norm brackets
+
+\bragiProvideCommand{\rfrac}[2]{\left( \frac{#1}{#2} \right)} % parenthesised fraction
+
+%% operators
+\bragiProvideCommand{\mAbs}[1]{\left| #1 \right|} % absolute
+\bragiProvideCommand{\mAve}[1]{\left\langle #1 \right\rangle} % average
+\bragiProvideCommand{\mCeil}[1]{\left\lceil #1 \right\rceil} % ceiling
+\bragiProvideCommand{\mFloor}[1]{\left\lfloor #1 \right\rfloor} % floor
+
+%% asymptotics
+\bragiProvideCommand{\mBigO}[1]{\mathcal{O}\left[ #1 \right]} % big-O notation
+
+%% vector calculus operators
+\bragiProvideCommand{\mNabla}{\mVector{\nabla}} % vector differential operator
+\bragiProvideCommand{\mDiv}[1]{\mNabla \cdot #1} % divergence
+\bragiProvideCommand{\mCurl}[1]{\mNabla \times #1} % curl
+\bragiProvideCommand{\mGrad}[1]{\mNabla #1} % gradient
+\bragiProvideCommand{\mGradPerp}[1]{\mNabla_\perp #1} % gradient perpendicular to a reference direction
+\bragiProvideCommand{\mLaplace}[1]{\Delta #1} % Laplacian (for scalar fields)
+
+%% vectors / tensors
+\bragiProvideCommand{\mUnit}[1]{\widehat{#1}}
+\bragiProvideCommand{\mVector}[1]{\bm{#1}} % requires bm
+\bragiProvideCommand{\mVectorUnit}[1]{\mUnit{\mVector{#1}}} % unit vector
+\bragiProvideCommand{\mVectorBase}[1]{\hat{\mVector{e}}_{#1}} % basis vector
+\bragiProvideCommand{\mTensor}[1]{\mathbb{#1}} % tensor font
+\bragiProvideCommand{\imatrix}{\mTensor{I}} % identity matrix
+
+%% differentials
+\bragiProvideCommand{\mdd}[1]{\mathrm{d} #1}
+\bragiProvideCommand{\mpp}[1]{\partial #1}
+\bragiProvideCommand{\mDD}[1]{\mathrm{D} #1}
+
+%% derivatives in fractional form
+\bragiProvideCommand{\mddFrac}[2]{\frac{\mdd{#1}}{\mdd{#2}}}
+\bragiProvideCommand{\mppFrac}[2]{\frac{\mpp{#1}}{\mpp{#2}}}
+\bragiProvideCommand{\mDDFrac}[2]{\frac{\mDD{#1}}{\mDD{#2}}}
+
+\bragiProvideCommand{\lfrac}[2]{\ensuremath{\frac{\displaystyle #1}{\displaystyle #2}}} % fraction with large text
+
+%% slanted sideways (display-style) fraction: useful in inline math
+\bragiProvideCommand{\mFracSlant}[2]{\ensuremath{#1/#2}}
+\bragiProvideCommand{\mddFracSlant}[2]{\mFracSlant{\mdd{#1}}{\mdd{#2}}}
+\bragiProvideCommand{\mppFracSlant}[2]{\mFracSlant{\mpp{#1}}{\mpp{#2}}}
+\bragiProvideCommand{\mDDFracSlant}[2]{\mFracSlant{\mDD{#1}}{\mDD{#2}}}
+
+%% vector written out by its three components: horizontal, vertical
+\bragiProvideCommand{\EvalAtH}[3]{\ensuremath{\!\sbrac{#1,\,#2,\,#3}}}
+\bragiProvideCommand{\EvalAtV}[3]{\ensuremath{\!\begin{bmatrix}#1\\#2\\#3\end{bmatrix}}}
+
+%% underbrace with a width-constrained, centred label (requires amsmath); e.g.
+%% \wrapunderbrace[3cm]{\text{math}}{descriptive label}
+\bragiProvideCommand{\wrapunderbrace}[3][3cm]{\underbrace{#2}_{\parbox{#1}{\centering\footnotesize #3}}}
+
+%% horizontal space, in units of em
+\bragiProvideCommand{\nquad}[1][1]{\hspace*{#1em}\ignorespaces}

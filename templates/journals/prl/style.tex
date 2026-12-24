@@ -1,0 +1,32 @@
+%% Physical Review Letters: \documentclass[aps,prl,reprint,superscriptaddress,amsmath,amssymb]{revtex4-2},
+%% \bibliographystyle{apsrev4-2}; both come with TeX Live
+%% revtex4-2.cls does not work with `multicol`
+
+%% paragraph spacing: no indent, vertical space between paragraphs instead
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+%% names in cross-references: short, and spelled out at the start of a sentence (\Cref)
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Figure}{Figures}
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Equation}{Equations}
+\crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\crefname{subsection}{Sec.}{Secs.}
+\Crefname{subsection}{Section}{Sections}
+
+%% journal names used by refs.bib, which revtex4-2 does not define
+\providecommand{\aap}{A\&A}
+\providecommand{\apj}{ApJ}
+\providecommand{\apjl}{ApJ}
+\providecommand{\apjs}{ApJS}
+\providecommand{\araa}{ARA\&A}
+\providecommand{\jgr}{J.~Geophys.~Res.}
+\providecommand{\mnras}{MNRAS}
+\providecommand{\nat}{Nature}
+\providecommand{\pasp}{PASP}
+\providecommand{\pre}{Phys. Rev.~E}
+\providecommand{\prd}{Phys. Rev.~D}
+\providecommand{\prl}{Phys. Rev.~Lett.}
+\providecommand{\physrep}{Phys.~Rep.}

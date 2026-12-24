@@ -59,7 +59,7 @@ def _get_module_entries(
 ) -> list[str]:
     entries = settings.get(_MODULES_KEY)
     if not isinstance(entries, list):
-        raise ValueError(f"`{_MODULES_KEY}` must be a list of paths, e.g. `[\"@templates/math.tex\"]`; got `{entries}`.")
+        raise ValueError(f"`{_MODULES_KEY}` must be a list of paths, e.g. `[\"@templates/topics/math.tex\"]`; got `{entries}`.")
     module_entries: list[str] = []
     for entry in entries:  # pyright: ignore[reportUnknownVariableType]
         if not isinstance(entry, str):

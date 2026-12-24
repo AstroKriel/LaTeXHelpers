@@ -1,0 +1,15 @@
+%% Open Journal of Astrophysics: \documentclass[apj,twocolumn]{header/journal/openjournal},
+%% \bibliographystyle{header/journal/aasjournalv7}
+%% openjournal.cls does not work with `mathtools`, `multicol`, or `caption`, so it cannot load floats.tex
+
+%% names in cross-references: spelled out
+\crefname{equation}{Equation}{Equations}
+\Crefname{equation}{Equation}{Equations}
+\crefname{figure}{Figure}{Figures}
+\Crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+
+%% \cref cannot tell a section from an appendix, since both use the same counter
+\newcommand{\sref}[1]{Section~\ref{#1}}
+\newcommand{\aref}[1]{Appendix~\ref{#1}}

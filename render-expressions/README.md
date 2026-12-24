@@ -35,8 +35,8 @@ Put a `bragi.toml` next to the files to render, and list the modules to load:
 
 ```toml
 modules = [
-    "@templates/colour.tex",
-    "@templates/math.tex",
+    "@templates/topics/colour.tex",
+    "@templates/topics/math.tex",
 ]
 ```
 
@@ -69,16 +69,18 @@ The list is exactly what is loaded, in that order. Each entry is the path of a `
 | `@templates/` | `templates/` in the clone of this repo |
 | `./` or `../` | the folder of `bragi.toml` |
 
-The modules in `templates/`:
+The modules in `templates/topics/`, e.g. `@templates/topics/math.tex`:
 
 | Module | For |
 |---|---|
-| `colour.tex` | colours, with extra names such as `RoyalBlue`; list it before `diagrams.tex`, `graphs.tex`, and `code.tex` |
-| `math.tex` | maths, with every maths macro of the header |
+| `colour.tex` | colours, with extra names such as `RoyalBlue`; list it before `diagrams.tex`, `graphs.tex`, `code.tex`, and `text.tex` |
+| `math.tex` | maths, with macros for brackets, vectors, and derivatives |
+| `physics.tex` | dimensionless numbers and units; list it after `math.tex` |
 | `diagrams.tex` | TikZ diagrams |
 | `graphs.tex` | graphs with `pgfplots`, drawn from formulas or from data files next to the source |
 | `tables.tex` | tables |
 | `code.tex` | code with `listings` |
+| `text.tex` | highlighting, lists, and boxes |
 
 A module that needs a package nothing before it loads stops the render, and names a module to list before it.
 
@@ -88,7 +90,7 @@ Write an ordinary `.tex` file and list its path:
 
 ```toml
 modules = [
-    "@templates/math.tex",
+    "@templates/topics/math.tex",
     "./my-macros.tex",
 ]
 ```

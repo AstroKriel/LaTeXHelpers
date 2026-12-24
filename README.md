@@ -4,7 +4,7 @@
 
 | Folder | What it does |
 |---|---|
-| [`templates/`](templates/README.md) | an organised header covering common capabilities, ready to copy into any document |
+| [`templates/`](templates/README.md) | packages and macros by topic, and settings by journal, ready to copy into any paper |
 | [`render-expressions/`](render-expressions/README.md) | the `bragi render` command, which turns an equation, diagram, graph, table, or code listing into an image for slides |
 
 `render-expressions/` uses the modules in `templates/`; `templates/` never depends on `render-expressions/`, so it can be used on its own.

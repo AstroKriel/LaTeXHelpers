@@ -1,3 +1,6 @@
+%% links and cross-references; load after every other topic
+\bragiNeedsPackage{xcolor}{@templates/topics/colour.tex}
+
 %% load hyperref only if the document class hasn't already (many journal classes,
 %% e.g. mnras.cls, load it themselves); bookmark and cleveref just need to come after it,
 %% which this input order guarantees.
@@ -8,7 +11,7 @@
 
 \hypersetup{
     colorlinks=true,
-    linkcolor=Blue, % sections, equations, figures (requires dvipsnames, see packages/figures)
+    linkcolor=Blue, % sections, equations, figures (requires dvipsnames, see colour.tex)
     citecolor=Red, % citations
     urlcolor=Red, % URLs
 }

@@ -1,3 +1,9 @@
+%% TikZ diagrams
+\bragiNeedsPackage{xcolor}{@templates/topics/colour.tex}
+\usepackage{tikz} % vector art
+\usepackage{circledsteps}
+
+%% arrows drawn over a page: mark (a), (b), and (c) with \tikzmark, then \DrawBox{<style>}{<style>}
 \bragiProvideCommand{\tikzmark}[1]{\tikz[overlay,remember picture] \node (#1) {};}
 \bragiProvideCommand{\DrawBox}[2]{
     \begin{tikzpicture}[overlay,remember picture,-latex,shorten >=5pt,shorten <=5pt,out=100,in=45]
