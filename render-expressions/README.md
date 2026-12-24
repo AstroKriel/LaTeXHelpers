@@ -35,8 +35,8 @@ Put a `bragi.toml` next to the files to render, and list the modules to load:
 
 ```toml
 modules = [
-    "@templates/topics/colour.tex",
-    "@templates/topics/math.tex",
+    "@templates/modules/colour.tex",
+    "@templates/modules/math.tex",
 ]
 ```
 
@@ -69,18 +69,21 @@ The list is exactly what is loaded, in that order. Each entry is the path of a `
 | `@templates/` | `templates/` in the clone of this repo |
 | `./` or `../` | the folder of `bragi.toml` |
 
-The modules in `templates/topics/`, e.g. `@templates/topics/math.tex`:
+The modules in `templates/modules/`, e.g. `@templates/modules/math.tex`:
 
 | Module | For |
 |---|---|
-| `colour.tex` | colours, with extra names such as `RoyalBlue`; list it before `diagrams.tex`, `graphs.tex`, `code.tex`, and `text.tex` |
+| `colour.tex` | colours, with extra names such as `RoyalBlue`; list it before `diagrams.tex`, `graphs.tex`, `code.tex`, `text.tex`, and `drafting.tex` |
 | `math.tex` | maths, with macros for brackets, vectors, and derivatives |
-| `physics.tex` | dimensionless numbers and units; list it after `math.tex` |
+| `symbols.tex` | physics symbols, such as the Mach number; list it after `math.tex` |
+| `units.tex` | units |
 | `diagrams.tex` | TikZ diagrams |
 | `graphs.tex` | graphs with `pgfplots`, drawn from formulas or from data files next to the source |
 | `tables.tex` | tables |
 | `code.tex` | code with `listings` |
-| `text.tex` | highlighting, lists, and boxes |
+| `text.tex` | lists and boxes |
+| `drafting.tex` | highlighting |
+| `fonts/latin-modern.tex` | Latin Modern, in place of Computer Modern; list it before `math.tex` |
 
 A module that needs a package nothing before it loads stops the render, and names a module to list before it.
 
@@ -90,14 +93,14 @@ Write an ordinary `.tex` file and list its path:
 
 ```toml
 modules = [
-    "@templates/topics/math.tex",
+    "@templates/modules/math.tex",
     "./my-macros.tex",
 ]
 ```
 
 - To use your own version of a shared module, list your file in its place.
 - To change a macro of a module listed earlier, use `\renewcommand`. `\newcommand` stops with an error, and `\providecommand` keeps the earlier macro without a message.
-- To change the font, list a module that loads one, e.g. a file that holds `\usepackage{newtxtext,newtxmath}`.
+- To change the font, list a module that loads one, e.g. a file of your own that holds `\usepackage{newtxtext,newtxmath}`.
 
 The tool also loads a few things for itself, and prints them with the list: `import` and the helper commands of `templates/` before the modules, and `graphicx`, `xcolor`, and its own `narrow_display_maths.tex` after them.
 

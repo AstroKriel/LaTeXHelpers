@@ -77,7 +77,7 @@ def _load_settings(
     templates_dir: Path,
 ) -> render_settings.RenderSettings:
     if not settings_path.is_file():
-        example_line = 'modules = ["@templates/topics/math.tex"]'
+        example_line = 'modules = ["@templates/modules/math.tex"]'
         manage_log.exit_with_error(
             f"no {settings_path}; create it and list the modules to load, e.g.\n{example_line}",
         )

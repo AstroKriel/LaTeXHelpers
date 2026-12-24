@@ -19,7 +19,7 @@ from bragi import render_settings
 
 DOCUMENT_NAME = "document"
 CONTENT_FILE_NAME = "content.tex"
-_HELPERS_FILE_NAME = "topics/helpers.tex"
+_HELPERS_FILE_NAME = "modules/helpers.tex"
 _NARROW_MATHS_PATH = Path(__file__).resolve().parent / "narrow_display_maths.tex"
 _TEMPLATES_LINK_NAME = "bragi-templates"
 _TOOL_LINK_NAME = "bragi-tool"

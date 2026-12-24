@@ -1,0 +1,43 @@
+\documentclass[fleqn,usenatbib]{header/journal/mnras}
+\usepackage{import}
+\subimport{header/}{header}
+
+\title[<short title>]{<title>}
+
+\author[<first author> et al.]{
+<first author>$^{\orcidlink{0000-0000-0000-0000}\,1}$\thanks{E-mail: <address>}
+and <second author>$^{2}$
+\\
+$^{1}$<affiliation> \\
+$^{2}$<affiliation>
+}
+
+\date{Accepted XXX. Received YYY; in original form ZZZ}
+\pubyear{\the\year}
+
+\begin{document}
+\label{firstpage}
+\pagerange{\pageref{firstpage}--\pageref{lastpage}}
+\maketitle
+
+\begin{abstract}
+    <abstract>
+\end{abstract}
+
+\begin{keywords}
+    <keyword> -- <keyword>
+\end{keywords}
+
+\section{Introduction}
+\label{sec:introduction}
+
+\section*{Acknowledgements}
+
+\section*{Data Availability}
+
+\bibliographystyle{header/journal/mnras}
+\bibliography{header/refs}
+
+\bsp
+\label{lastpage}
+\end{document}
