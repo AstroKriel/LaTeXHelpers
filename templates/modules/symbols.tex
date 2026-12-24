@@ -1,5 +1,5 @@
-%% physics symbols and units
-\bragiNeedsPackage{amsmath}{@templates/topics/math.tex}
+%% physics symbols
+\bragiNeedsPackage{amsmath}{@templates/modules/math.tex}
 
 %% dimensionless numbers
 \bragiProvideCommand{\mReh}{\ensuremath{\mathrm{Re}}} % hydrodynamic Reynolds number
@@ -17,16 +17,3 @@
 
 %% label of a simulation: \SimName{<sonic Mach>}{<Re>}{<Pm>}
 \bragiProvideCommand{\SimName}[3]{$\mSonicMach${#1}$\mReh${#2}$\mPrm${#3}}
-
-%% useful units
-\bragiProvideCommand{\ug}{\mathrm{G}}
-\bragiProvideCommand{\us}{\mbox{s}}
-\bragiProvideCommand{\uk}{\mbox{K}}
-\bragiProvideCommand{\ucm}{\mbox{cm}}
-\bragiProvideCommand{\uau}{\mbox{AU}}
-\bragiProvideCommand{\upc}{\mbox{pc}}
-\bragiProvideCommand{\ukpc}{\mbox{kpc}}
-\bragiProvideCommand{\umpc}{\mbox{Mpc}}
-\bragiProvideCommand{\uyr}{\mbox{yr}}
-\bragiProvideCommand{\umyr}{\mbox{Myr}}
-\bragiProvideCommand{\ugyr}{\mbox{Gyr}}

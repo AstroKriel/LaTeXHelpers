@@ -1,0 +1,43 @@
+\documentclass[12pt,twoside]{extreport}
+\usepackage{import}
+\subimport{header/}{header}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\Large\scshape <university>}\\
+    {\large <department>}\\
+    \vspace{5cm}
+    {\Large\bfseries <title>}\\
+    \vspace{1cm}
+    {\LARGE <author>}\\
+    \vfill
+    {A thesis submitted for the degree of \textit{<degree>}}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\chapter*{Abstract}
+
+\begingroup
+    \setlength{\parskip}{0pt}
+    \singlespacing
+    \tableofcontents
+\endgroup
+
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+\label{sec:introduction}
+
+\clearpage
+\renewcommand{\bibsection}{%
+    \chapter*{References}%
+    \addcontentsline{toc}{chapter}{References}%
+}
+\bibliographystyle{header/journal/mnras}
+\bibliography{header/refs}
+
+\end{document}
