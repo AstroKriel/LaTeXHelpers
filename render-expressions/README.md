@@ -22,8 +22,8 @@ brew install poppler
 Then install the command from a clone of this repo:
 
 ```bash
-git clone https://github.com/AstroKriel/LatexTemplates.git
-cd LatexTemplates/render-expressions
+git clone https://github.com/AstroKriel/LaTeXHelpers.git
+cd LaTeXHelpers/render-expressions
 uv tool install --editable .
 ```
 

@@ -1,4 +1,4 @@
-# LatexTemplates (`bragi`; god of poetry)
+# LaTeXHelpers (`bragi`; god of poetry)
 
 `bragi` is the LaTeX writing layer of the [Asgard](https://github.com/AstroKriel/Asgard) ecosystem: one set of packages and macros, used both to write papers and to draw expressions for slides, so the same source looks the same in both.
 
