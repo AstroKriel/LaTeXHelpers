@@ -64,9 +64,9 @@ def _read_content(
     return content_text
 
 
-def _get_templates_dir() -> Path:
+def _get_preamble_dir() -> Path:
     try:
-        return project_paths.get_templates_dir()
+        return project_paths.get_preamble_dir()
     except FileNotFoundError as error:
         manage_log.exit_with_error(str(error))
 
@@ -74,17 +74,17 @@ def _get_templates_dir() -> Path:
 def _load_settings(
     *,
     settings_path: Path,
-    templates_dir: Path,
+    preamble_dir: Path,
 ) -> render_settings.RenderSettings:
     if not settings_path.is_file():
-        example_line = 'modules = ["@templates/modules/math.tex"]'
+        example_line = 'modules = ["@preamble/modules/math.tex"]'
         manage_log.exit_with_error(
             f"no {settings_path}; create it and list the modules to load, e.g.\n{example_line}",
         )
     try:
         return render_settings.load_render_settings(
             settings_path,
-            templates_dir=templates_dir,
+            preamble_dir=preamble_dir,
         )
     except ValueError as error:
         manage_log.exit_with_error(f"{settings_path}: {error}")
@@ -244,10 +244,10 @@ def render(
     """Render a `.tex` file into an image next to it, with the modules listed in the `bragi.toml` beside it."""
     manage_log.log_task(f"rendering {source_path}")
     content_text = _read_content(source_path)
-    templates_dir = _get_templates_dir()
+    preamble_dir = _get_preamble_dir()
     settings = _load_settings(
         settings_path=source_path.parent / render_settings.SETTINGS_FILE_NAME,
-        templates_dir=templates_dir,
+        preamble_dir=preamble_dir,
     )
     _ensure_programs_are_installed(format)
     _report_modules(settings)
@@ -259,7 +259,7 @@ def render(
             purpose="wrap the content in a LaTeX document",
             fn_kwargs={
                 "build_dir": build_dir,
-                "templates_dir": templates_dir,
+                "preamble_dir": preamble_dir,
                 "content_text": content_text,
                 "settings": settings,
             },

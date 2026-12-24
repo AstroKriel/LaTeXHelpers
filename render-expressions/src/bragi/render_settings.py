@@ -18,7 +18,7 @@ from bragi import image_settings
 ##
 
 SETTINGS_FILE_NAME = "bragi.toml"
-_TEMPLATES_PREFIX = "@templates/"
+_PREAMBLE_PREFIX = "@preamble/"
 _RELATIVE_PREFIXES = ("./", "../")
 _MODULES_KEY = "modules"
 _COLOUR_KEY = "colour"
@@ -59,7 +59,7 @@ def _get_module_entries(
 ) -> list[str]:
     entries = settings.get(_MODULES_KEY)
     if not isinstance(entries, list):
-        raise ValueError(f"`{_MODULES_KEY}` must be a list of paths, e.g. `[\"@templates/modules/math.tex\"]`; got `{entries}`.")
+        raise ValueError(f"`{_MODULES_KEY}` must be a list of paths, e.g. `[\"@preamble/modules/math.tex\"]`; got `{entries}`.")
     module_entries: list[str] = []
     for entry in entries:  # pyright: ignore[reportUnknownVariableType]
         if not isinstance(entry, str):
@@ -74,15 +74,15 @@ def _resolve_module_path(
     *,
     module_entry: str,
     settings_dir: Path,
-    templates_dir: Path,
+    preamble_dir: Path,
 ) -> Path:
     """Return the file a module entry points to; nothing is searched for."""
-    if module_entry.startswith(_TEMPLATES_PREFIX):
-        module_path = templates_dir / module_entry.removeprefix(_TEMPLATES_PREFIX)
+    if module_entry.startswith(_PREAMBLE_PREFIX):
+        module_path = preamble_dir / module_entry.removeprefix(_PREAMBLE_PREFIX)
     elif module_entry.startswith(_RELATIVE_PREFIXES):
         module_path = settings_dir / module_entry
     else:
-        raise ValueError(f"module paths must start with `@templates/`, `./`, or `../`; got `{module_entry}`.")
+        raise ValueError(f"module paths must start with `@preamble/`, `./`, or `../`; got `{module_entry}`.")
     module_path = module_path.resolve()
     path_is_tex_file = (module_path.suffix == ".tex") and module_path.is_file()
     if not path_is_tex_file:
@@ -109,7 +109,7 @@ def _get_text_style(
 def load_render_settings(
     settings_path: Path,
     *,
-    templates_dir: Path,
+    preamble_dir: Path,
 ) -> RenderSettings:
     """Read `bragi.toml`; raise `ValueError` for anything it cannot mean, and `FileNotFoundError` if it is missing."""
     settings_text = settings_path.read_text(encoding="utf-8")
@@ -120,7 +120,7 @@ def load_render_settings(
         _resolve_module_path(
             module_entry=_module_entry,
             settings_dir=settings_path.parent,
-            templates_dir=templates_dir,
+            preamble_dir=preamble_dir,
         ) for _module_entry in _get_module_entries(settings)
     )
     return RenderSettings(

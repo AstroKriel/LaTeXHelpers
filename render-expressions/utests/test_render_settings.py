@@ -25,10 +25,10 @@ class _TestWithSettingsFile(unittest.TestCase):
         temporary_directory = tempfile.TemporaryDirectory()
         self.addCleanup(temporary_directory.cleanup)
         root_dir = Path(temporary_directory.name).resolve()
-        self.templates_dir: Path = root_dir / "templates"
+        self.preamble_dir: Path = root_dir / "preamble"
         self.talk_dir: Path = root_dir / "talks" / "my talk"
         for module_path in [
-            self.templates_dir / "math.tex",
+            self.preamble_dir / "math.tex",
             self.talk_dir / "math.tex",
             self.talk_dir.parent / "shared.tex",
         ]:
@@ -43,7 +43,7 @@ class _TestWithSettingsFile(unittest.TestCase):
         settings_path.write_text(settings_text)
         return render_settings.load_render_settings(
             settings_path,
-            templates_dir=self.templates_dir,
+            preamble_dir=self.preamble_dir,
         )
 
 
@@ -52,12 +52,12 @@ class TestLoadRenderSettings_Accepted(_TestWithSettingsFile):
     def test_each_path_is_the_file_it_names_in_the_order_listed(
         self,
     ) -> None:
-        settings = self._load_settings('modules = ["./math.tex", "@templates/math.tex", "../shared.tex"]')
+        settings = self._load_settings('modules = ["./math.tex", "@preamble/math.tex", "../shared.tex"]')
         self.assertEqual(
             settings.module_paths,
             (
                 self.talk_dir / "math.tex",
-                self.templates_dir / "math.tex",
+                self.preamble_dir / "math.tex",
                 self.talk_dir.parent / "shared.tex",
             ),
         )
@@ -85,11 +85,11 @@ class TestLoadRenderSettings_Rejected(_TestWithSettingsFile):
         for settings_text in [
             "",
             "modules = [",
-            'modules = "@templates/math.tex"',
+            'modules = "@preamble/math.tex"',
             "modules = [1]",
             'modules = ["math"]',
-            'modules = ["@templates/missing.tex"]',
-            'modules = ["@templates/math"]',
+            'modules = ["@preamble/missing.tex"]',
+            'modules = ["@preamble/math"]',
             'modules = ["./math.tex", "./math.tex"]',
             "modules = []\ncolour = 0",
             'modules = []\ncolour = "white"',
