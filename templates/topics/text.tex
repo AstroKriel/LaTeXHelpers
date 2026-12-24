@@ -1,0 +1,28 @@
+%% text: highlighting, lists, boxes, shorthand, and draft aids
+\bragiNeedsPackage{xcolor}{@templates/topics/colour.tex}
+\usepackage{xspace} % smarter spacing after macros
+\usepackage{soul} % highlighting \hl{}
+\usepackage[normalem]{ulem} % better underline via \uline
+\usepackage{enumitem} % list control
+\usepackage[most]{tcolorbox} % tcolorboxes that envelope text
+
+%% latin shorthand
+\bragiProvideCommand{\ie}{\textit{i.e.},\,} % id est
+\bragiProvideCommand{\eg}{\textit{e.g.},\,} % exempli gratia
+\bragiProvideCommand{\etc}{\textit{etc.}\,} % et cetera
+\bragiProvideCommand{\viz}{\textit{viz.}\,} % videlicet
+
+%% quotes (requires graphicx)
+\bragiProvideCommand{\OpenQuote}{\scalebox{1.5}{``}}
+\bragiProvideCommand{\CloseQuote}{\scalebox{1.5}{''}}
+\bragiProvideCommand{\QuoteBy}[2]{\OpenQuote \textit{#1} \CloseQuote\newline --- #2}
+
+\bragiProvideCommand{\centeronpage}[1]{%
+    \noindent
+    \hspace*{-0.5\dimexpr\paperwidth-\textwidth\relax}%
+    \makebox[\paperwidth][c]{#1}%
+}
+
+%% draft aids -- strip \TODO/\mhl usages before final submission
+\bragiProvideCommand{\TODO}[1]{\hl{TODO:} #1} % requires 'soul'
+\bragiProvideCommand{\mhl}[1]{\colorbox{yellow}{$\displaystyle #1$}} % requires 'soul' and 'xcolor'

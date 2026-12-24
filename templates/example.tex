@@ -1,7 +1,17 @@
 \documentclass{article}
 \usepackage[top=2cm, bottom=2cm, left=1.5cm, right=1.5cm]{geometry}
 \usepackage{import}
-\subimport{header/}{header}
+\subimport{topics/}{helpers}
+\subimport{topics/}{fonts}
+\subimport{topics/}{colour}
+\subimport{topics/}{figures}
+\subimport{topics/}{math}
+\subimport{topics/}{physics}
+\subimport{topics/}{text}
+\subimport{topics/}{citations}
+\subimport{topics/}{links}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
 
 \title{Magnetic pressure and tension}
 \author{Your Name}
@@ -20,10 +30,10 @@ In MHD, the Lorentz force per unit volume\footnote{
     \mVector{f}_L = \rbrac{\mCurl{\mVector{b}}}\times\mVector{b}
     , \label{eqn:magnetic-tension:lorentz}
 \end{align}
-where $\mVector{b}$ is the magnetic field. Using the identity $\rbrac{\mCurl{\mVector{b}}}\times\mVector{b} = \rbrac{\mVector{b}\cdot\nabla}\mVector{b} - \mGrad{\rbrac{b^2/2}}$,
+where $\mVector{b}$ is the magnetic field. Using the identity $\rbrac{\mCurl{\mVector{b}}}\times\mVector{b} = \rbrac{\mVector{b}\cdot\mNabla}\mVector{b} - \mGrad{\rbrac{b^2/2}}$,
 \begin{align*}
     \mVector{f}_L
-    = \rbrac{\mVector{b}\cdot\nabla}\mVector{b}
+    = \rbrac{\mVector{b}\cdot\mNabla}\mVector{b}
         - \mGrad{\rbrac{\frac{b^2}{2}}} ,
 \end{align*}
 \ie \cref{eqn:magnetic-tension:lorentz} is the divergence of the Maxwell stress tensor,
@@ -37,9 +47,9 @@ where $\mVector{b}$ is the magnetic field. Using the identity $\rbrac{\mCurl{\mV
 \subsection{Pressure and tension}
 \label{sec:magnetic-tension:decomposition}
 
-To see the physical processes hidden within \S\ref{sec:magnetic-tension}, we introduce $\mVectorUnit{b} = \mVector{b} / b$ and decompose $\rbrac{\mVector{b}\cdot\nabla}\mVector{b}$ along both the field itself, $\mVectorUnit{b}$, and its curvature vector $\mVector{\kappa} \equiv \rbrac{\mVectorUnit{b}\cdot\nabla}\mVectorUnit{b}$ (which points in the direction the field line bends), with $\mVectorUnit{\kappa} = \mVector{\kappa} / \kappa$ and $\kappa \equiv \nbrac{\mVector{\kappa}}$. This gives,
+To see the physical processes hidden within \S\ref{sec:magnetic-tension}, we introduce $\mVectorUnit{b} = \mVector{b} / b$ and decompose $\rbrac{\mVector{b}\cdot\mNabla}\mVector{b}$ along both the field itself, $\mVectorUnit{b}$, and its curvature vector $\mVector{\kappa} \equiv \rbrac{\mVectorUnit{b}\cdot\mNabla}\mVectorUnit{b}$ (which points in the direction the field line bends), with $\mVectorUnit{\kappa} = \mVector{\kappa} / \kappa$ and $\kappa \equiv \nbrac{\mVector{\kappa}}$. This gives,
 \begin{align}
-    \rbrac{\mVector{b}\cdot\nabla}\mVector{b}
+    \rbrac{\mVector{b}\cdot\mNabla}\mVector{b}
     = b \mppFrac{b}{s} \mVectorUnit{b}
         + b^2\kappa \mVectorUnit{\kappa}
     , \label{eqn:magnetic-tension:decomposition}

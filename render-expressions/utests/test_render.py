@@ -75,7 +75,7 @@ class TestRender(unittest.TestCase):
         for image_format, signature in signatures.items():
             image_path = self._render_content(
                 content_text="\\[ \\mDiv{\\mVector{b}} = 0 \\]",
-                module_entries=["@templates/math.tex"],
+                module_entries=["@templates/topics/math.tex"],
                 image_format=image_format,
             )
             self.assertTrue(image_path.read_bytes().startswith(signature), image_format.value)
@@ -92,7 +92,7 @@ class TestRender(unittest.TestCase):
         ]:
             image_path = self._render_content(
                 content_text=content_text,
-                module_entries=["@templates/math.tex"],
+                module_entries=["@templates/topics/math.tex"],
             )
             self.assertLess(_read_svg_width(image_path), 120, content_text)
 
@@ -101,6 +101,7 @@ class TestRender(unittest.TestCase):
     ) -> None:
         (self.talk_dir / "speeds.dat").write_text("t v\n0 1\n1 3\n")
         contents = {
+            "text": "\\hl{highlighted}",
             "diagrams": "\\begin{tikzpicture} \\draw[RoyalBlue] (0,0) -- (1,1); \\end{tikzpicture}",
             "graphs": "\\begin{tikzpicture} \\begin{axis} \\addplot table {speeds.dat}; \\end{axis} \\end{tikzpicture}",
             "tables": "\\begin{tabular}{ll} \\toprule a & b \\\\ \\bottomrule \\end{tabular}",
@@ -109,7 +110,7 @@ class TestRender(unittest.TestCase):
         for module_name, content_text in contents.items():
             image_path = self._render_content(
                 content_text=content_text,
-                module_entries=["@templates/colour.tex", f"@templates/{module_name}.tex"],
+                module_entries=["@templates/topics/colour.tex", f"@templates/topics/{module_name}.tex"],
             )
             self.assertTrue(image_path.is_file(), module_name)
             image_path.unlink()
@@ -120,7 +121,16 @@ class TestRender(unittest.TestCase):
         (self.talk_dir / "my-macros.tex").write_text("\\newcommand{\\talkField}{\\mVector{b}}\n")
         image_path = self._render_content(
             content_text="$\\talkField$",
-            module_entries=["@templates/math.tex", "./my-macros.tex"],
+            module_entries=["@templates/topics/math.tex", "./my-macros.tex"],
+        )
+        self.assertTrue(image_path.is_file())
+
+    def test_physics_module_adds_to_the_maths_one(
+        self,
+    ) -> None:
+        image_path = self._render_content(
+            content_text="$\\mSonicMach = 2$",
+            module_entries=["@templates/topics/math.tex", "@templates/topics/physics.tex"],
         )
         self.assertTrue(image_path.is_file())
 
@@ -130,7 +140,7 @@ class TestRender(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self._render_content(
                 content_text="$a$",
-                module_entries=["@templates/graphs.tex"],
+                module_entries=["@templates/topics/graphs.tex"],
             )
 
     def test_missing_settings_file_stops_the_run(
