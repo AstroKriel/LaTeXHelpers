@@ -1,9 +1,9 @@
-# Templates
+# Preamble
 
-LaTeX packages and macros for papers, grouped so that changing journal changes one folder. It is plain LaTeX, and needs nothing else from this repo.
+What goes before `\begin{document}`: LaTeX packages, macros, fonts, and journal styles, grouped so that changing journal changes one folder. A starting document for each journal shows how they are used. It is plain LaTeX, and needs nothing else from this repo.
 
 ```text
-templates/
+preamble/
 ├── core.tex  # the list of modules every paper loads
 ├── modules/  # packages and macros, one purpose per file; the same for every journal
 ├── journals/  # one folder per journal: starting document, settings, class, and bibliography style

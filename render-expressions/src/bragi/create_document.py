@@ -21,7 +21,7 @@ DOCUMENT_NAME = "document"
 CONTENT_FILE_NAME = "content.tex"
 _HELPERS_FILE_NAME = "modules/helpers.tex"
 _NARROW_MATHS_PATH = Path(__file__).resolve().parent / "narrow_display_maths.tex"
-_TEMPLATES_LINK_NAME = "bragi-templates"
+_PREAMBLE_LINK_NAME = "bragi-preamble"
 _TOOL_LINK_NAME = "bragi-tool"
 
 
@@ -77,7 +77,7 @@ def create_document_text(
     document_lines = [
         rf"\documentclass[border={_BORDER_POINTS}pt]{{standalone}}",
         r"\usepackage{import}",
-        rf"\subimport{{{_TEMPLATES_LINK_NAME}/}}{{{_HELPERS_FILE_NAME}}}",
+        rf"\subimport{{{_PREAMBLE_LINK_NAME}/}}{{{_HELPERS_FILE_NAME}}}",
         *module_lines,
         r"\usepackage{graphicx}",
         r"\usepackage{xcolor}",
@@ -100,11 +100,11 @@ def create_document_text(
 def _link_folders(
     *,
     build_dir: Path,
-    templates_dir: Path,
+    preamble_dir: Path,
     module_paths: Sequence[Path],
 ) -> None:
     linked_dirs = {
-        _TEMPLATES_LINK_NAME: templates_dir,
+        _PREAMBLE_LINK_NAME: preamble_dir,
         _TOOL_LINK_NAME: _NARROW_MATHS_PATH.parent,
     }
     for module_index, module_path in enumerate(module_paths):
@@ -116,14 +116,14 @@ def _link_folders(
 def save_document(
     *,
     build_dir: Path,
-    templates_dir: Path,
+    preamble_dir: Path,
     content_text: str,
     settings: render_settings.RenderSettings,
 ) -> None:
     """Write everything LaTeX needs to compile the content into `build_dir`."""
     _link_folders(
         build_dir=build_dir,
-        templates_dir=templates_dir,
+        preamble_dir=preamble_dir,
         module_paths=settings.module_paths,
     )
     (build_dir / CONTENT_FILE_NAME).write_text(

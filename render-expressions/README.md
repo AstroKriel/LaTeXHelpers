@@ -27,7 +27,7 @@ cd LatexTemplates/render-expressions
 uv tool install --editable .
 ```
 
-`--editable` is required: the command then runs from the clone and reads `templates/` there, so a fixed macro is used by the next render. Keep the clone; after moving it, install again.
+`--editable` is required: the command then runs from the clone and reads `preamble/` there, so a fixed macro is used by the next render. Keep the clone; after moving it, install again.
 
 ## Usage
 
@@ -35,12 +35,12 @@ Put a `bragi.toml` next to the files to render, and list the modules to load:
 
 ```toml
 modules = [
-    "@templates/modules/colour.tex",
-    "@templates/modules/math.tex",
+    "@preamble/modules/colour.tex",
+    "@preamble/modules/math.tex",
 ]
 ```
 
-Write each file as in a paper, without a preamble, e.g. `energy.tex`:
+Write each file as in the body of a paper, without `\documentclass` or `\begin{document}`, e.g. `energy.tex`:
 
 ```latex
 \begin{align}
@@ -66,10 +66,10 @@ The list is exactly what is loaded, in that order. Each entry is the path of a `
 
 | Path starts with | Relative to |
 |---|---|
-| `@templates/` | `templates/` in the clone of this repo |
+| `@preamble/` | `preamble/` in the clone of this repo |
 | `./` or `../` | the folder of `bragi.toml` |
 
-The modules in `templates/modules/`, e.g. `@templates/modules/math.tex`:
+The modules in `preamble/modules/`, e.g. `@preamble/modules/math.tex`:
 
 | Module | For |
 |---|---|
@@ -93,7 +93,7 @@ Write an ordinary `.tex` file and list its path:
 
 ```toml
 modules = [
-    "@templates/modules/math.tex",
+    "@preamble/modules/math.tex",
     "./my-macros.tex",
 ]
 ```
@@ -102,7 +102,7 @@ modules = [
 - To change a macro of a module listed earlier, use `\renewcommand`. `\newcommand` stops with an error, and `\providecommand` keeps the earlier macro without a message.
 - To change the font, list a module that loads one, e.g. a file of your own that holds `\usepackage{newtxtext,newtxmath}`.
 
-The tool also loads a few things for itself, and prints them with the list: `import` and the helper commands of `templates/` before the modules, and `graphicx`, `xcolor`, and its own `narrow_display_maths.tex` after them.
+The tool also loads a few things for itself, and prints them with the list: `import` and the helper commands of `preamble/` before the modules, and `graphicx`, `xcolor`, and its own `narrow_display_maths.tex` after them.
 
 ## Text size and colour
 
