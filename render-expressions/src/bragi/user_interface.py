@@ -19,33 +19,38 @@ from bragi.cmds import render
 ## === COMMAND TABLE
 ##
 
+_RENDER_CMD = manage_cli.Command(
+    name="render",
+    description=
+    "render a `.tex` file into an image next to it, with the modules listed in the `bragi.toml` beside it",
+    fn=render.render,
+    args=[
+        cmd_args.PositionalArgument(
+            param_name="source_path",
+            description="a `.tex` file written as in a paper, without a preamble, e.g. `energy.tex`",
+            input_value_type=input_value_types.InputValueTypes.PATH,
+        ),
+        cmd_args.NamedArgument(
+            long_arg_name="format",
+            description="svg, pdf, or png; svg when not given",
+            input_value_type=input_value_types.InputValueTypes.IMAGE_FORMAT,
+            default_value=image_settings.ImageFormat.SVG,
+        ),
+    ],
+)
+
+_RENDER_GROUP = manage_cli.CommandGroup(
+    title="Render",
+    cmds=[
+        _RENDER_CMD,
+    ],
+)
+
 COMMAND_LINE_TOOL = manage_cli.CommandLineTool(
     name="bragi",
     description="render LaTeX into images for slides",
     cmd_groups=[
-        manage_cli.CommandGroup(
-            title="Render",
-            cmds=[
-                manage_cli.Command(
-                    name="render",
-                    description="render a `.tex` file into an image next to it, with the modules listed in the `bragi.toml` beside it",
-                    fn=render.render,
-                    args=[
-                        cmd_args.PositionalArgument(
-                            param_name="source_path",
-                            description="a `.tex` file written as in a paper, without a preamble, e.g. `energy.tex`",
-                            input_value_type=input_value_types.InputValueTypes.PATH,
-                        ),
-                        cmd_args.NamedArgument(
-                            long_arg_name="format",
-                            description="svg, pdf, or png; svg when not given",
-                            input_value_type=input_value_types.InputValueTypes.IMAGE_FORMAT,
-                            default_value=image_settings.ImageFormat.SVG,
-                        ),
-                    ],
-                ),
-            ],
-        ),
+        _RENDER_GROUP,
     ],
 )
 
